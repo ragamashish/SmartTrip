@@ -137,36 +137,38 @@ Deployment:
 
 ## 7. Development Responsibilities
 
-Backend Developer: R. Ashish
+### Person 1 - R. Ashish: Core Algorithms and Integration Lead
 
-Responsibilities:
-- Backend architecture.
-- Attraction dataset.
-- Constraint validation.
-- Itinerary generation.
-- Weighted scoring.
-- Hierarchical recovery.
-- Sequential trip-state management.
-- Database integration.
-- REST APIs.
-- External API integration.
-- Baseline evaluation.
-- Backend testing and deployment.
+- Shared internal module contracts and algorithm utilities.
+- Constraint validation, weighted scoring and itinerary generation.
+- Local, same-day and cross-day recovery.
+- Sequential disruption compatibility and core algorithm tests.
+- Technical integration, shared documentation and merge coordination.
 
-Frontend Developer:
+### Person 2 - Existing Frontend Developer
 
-Responsibilities:
-- Traveler preference form.
-- Itinerary dashboard.
-- Attraction visualization.
-- Interactive map.
-- Budget dashboard.
-- Disruption controls.
-- Recovery comparison interface.
-- Recovery acceptance and rejection.
-- Evaluation dashboard.
-- API integration.
-- Frontend testing and deployment.
+- Traveler preference form, itinerary dashboard and attraction visualization.
+- Interactive map, budget dashboard and disruption controls.
+- Recovery comparison, acceptance and rejection interfaces.
+- Evaluation dashboard, API integration, frontend testing and Vercel deployment.
+
+### Person 3 - Data and Evaluation Developer
+
+- Attraction dataset and reproducible disruption scenarios.
+- Open-Meteo weather service, OSRM travel service and estimated fallback.
+- Deterministic simulated crowd service.
+- Popularity-ranked baseline and evaluation engine.
+- Data, external service and evaluation tests.
+
+### Person 4 - Application Backend Developer
+
+- MongoDB Atlas, Mongoose models and database integration.
+- REST APIs, controllers, routes and backend configuration.
+- Sequential trip-state management, actual expenditure and version consistency.
+- Recovery proposal persistence, acceptance and rejection.
+- API and database tests, Render backend deployment coordination.
+
+The existing frontend developer retains all completed work. Names for Persons 2-4 are to be confirmed by the team. Developers must coordinate shared interfaces and avoid duplicating another person's modules.
 
 ## 8. GitHub Workflow
 
@@ -175,37 +177,52 @@ https://github.com/ragamashish/SmartTrip
 
 Branches:
 
-main:
-Stable and integrated application.
+main: Stable and integrated application.
 
-backend-dev:
-Backend development.
+backend-dev: Person 1 core algorithms and backend integration (existing).
 
-frontend-dev:
-Frontend development.
+frontend-dev: Person 2 frontend development (existing).
+
+data-dev: Person 3 data, services and evaluation (planned).
+
+api-dev: Person 4 REST APIs, database and trip state (planned).
 
 Rules:
-- Work on assigned development branches.
+- Work on assigned development branches and owned files.
+- Preserve existing work when synchronizing branches.
 - Commit completed modules regularly.
 - Never commit environment secrets.
 - Coordinate changes to shared specifications.
-- Merge into main only after verification.
+- Ashish coordinates reviewed backend merges into backend-dev and verified integration into main.
 - Never force-push shared branches.
 
 ## 9. Shared Technical Specifications
 
-docs/DATA_SCHEMA.md
-docs/API_CONTRACT.md
-docs/mock/
+- docs/DATA_SCHEMA.md
+- docs/API_CONTRACT.md
+- docs/MODULE_CONTRACT.md (proposed, pending team agreement)
+- docs/mock/
 
-These files define the communication contract between
-the frontend and backend.
+These files define shared data structures, public REST APIs, internal module interfaces and frontend mock responses.
 
-Both developers must follow the agreed specifications.
+All four developers must follow the agreed specifications.
+
+### Four-person coordination before parallel development
+
+- Review and agree on the internal module contract.
+- Update the master progress tracker.
+- Add remaining collaborators and create planned branches.
+- Synchronize existing work without overwriting it.
+- Distribute shared documents and deployment URL.
+- Verify each developer's setup.
+
+Frontend work using mocks, attraction research and environment verification may continue during coordination.
 
 ## 10. Development Roadmap
 
 ### Stage 1 - Project Initialization
+
+Owner: Ashish (existing foundation); all members for remaining coordination.
 
 - Verify development environment.
 - Create shared GitHub repository.
@@ -220,6 +237,8 @@ Both developers must follow the agreed specifications.
 - Deploy initial backend.
 
 ### Stage 2 - Attraction Dataset
+
+Owner: Person 3.
 
 - Define attraction dataset structure.
 - Collect 20-30 Hyderabad attractions.
@@ -236,6 +255,8 @@ Output:
 backend/data/attractions.json
 
 ### Stage 3 - Constraint Validation Engine
+
+Owner: Person 1.
 
 Implement validation for:
 
@@ -259,6 +280,8 @@ backend/algorithms/validator.js
 
 ### Stage 4 - Itinerary Generation Engine
 
+Owner: Person 1.
+
 - Validate traveler preferences.
 - Filter incompatible attractions.
 - Calculate weighted preference scores.
@@ -275,6 +298,8 @@ backend/algorithms/generator.js
 
 ### Stage 5 - Hierarchical Recovery Engine
 
+Owner: Person 1.
+
 - Identify affected activities.
 - Apply disruption conditions.
 - Implement local repair.
@@ -290,6 +315,8 @@ backend/algorithms/recovery.js
 
 ### Stage 6 - Sequential Trip-State Management
 
+Owner: Person 4, using Person 1 algorithms and shared utilities.
+
 - Maintain latest committed itinerary.
 - Track completed activities.
 - Preserve fixed commitments.
@@ -304,6 +331,8 @@ backend/algorithms/recovery.js
 
 ### Stage 7 - REST APIs and External Integration
 
+Owner: Person 4 for REST APIs; Person 3 for external services.
+
 - Implement attraction endpoint.
 - Implement itinerary generation endpoint.
 - Implement trip retrieval endpoint.
@@ -316,8 +345,11 @@ backend/algorithms/recovery.js
 - Integrate OSRM travel estimates.
 - Implement deterministic fallback travel estimates.
 - Handle external service failures.
+- Implement deterministic crowd simulation.
 
 ### Stage 8 - Baseline and Evaluation
+
+Owner: Person 3, with Person 1 coordinating fair algorithm comparison.
 
 - Implement popularity-ranked baseline.
 - Create reproducible disruption scenarios.
@@ -330,8 +362,11 @@ backend/algorithms/recovery.js
 Outputs:
 backend/algorithms/baseline.js
 backend/data/scenarios.json
+backend/services/evaluationService.js
 
 ### Stage 9 - Testing and Integration
+
+Owner: All four members; Person 1 coordinates integration.
 
 - Test dataset validation.
 - Test mandatory constraints.
@@ -348,6 +383,8 @@ backend/data/scenarios.json
 
 ### Stage 10 - Final Deployment and Demonstration
 
+Owner: All four members; Person 2 handles frontend deployment, Person 4 handles backend/database, Person 3 verifies evaluation, Person 1 coordinates final integration.
+
 - Deploy backend on Render.
 - Configure MongoDB Atlas.
 - Deploy frontend on Vercel.
@@ -358,6 +395,10 @@ backend/data/scenarios.json
 - Record actual evaluation results.
 - Update README with usage instructions.
 - Prepare final demonstration.
+
+### Parallel Development Rule
+
+Stages remain the logical project roadmap, not a requirement that all developers wait for each previous stage. Use agreed interfaces, deterministic fixtures and mock responses to develop independently. Integrate only after dependencies are verified. The 24-hour MVP remains the target, not a guaranteed completion time.
 
 ## 11. Evaluation Metrics
 
@@ -408,14 +449,14 @@ Before starting a new development session:
 
 1. Read PROJECT_PLAN.md.
 2. Read PROGRESS_TRACKER.md.
-3. Review the current implementation.
+3. Review the shared contracts and current implementation.
 4. Identify the next incomplete task.
 5. Continue from that task without restarting the project.
 
 After completing a module:
 
 1. Verify its functionality.
-2. Update PROGRESS_TRACKER.md.
+2. Update the assigned progress record (FRONTEND_PROGRESS.md, DATA_PROGRESS.md or API_PROGRESS.md for Persons 2-4); Ashish maintains PROGRESS_TRACKER.md.
 3. Commit the completed implementation.
 4. Push changes to the assigned branch.
 
