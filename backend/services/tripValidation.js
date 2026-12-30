@@ -1,4 +1,9 @@
-import { isValidDate, isValidTime, timeToMinutes } from "../utils/dateTimeUtils.js";
+import {
+  getConsecutiveDates,
+  isValidDate,
+  isValidTime,
+  timeToMinutes,
+} from "../utils/dateTimeUtils.js";
 import { ValidationServiceError } from "./serviceErrors.js";
 
 const CATEGORIES = new Set([
@@ -46,6 +51,24 @@ function requireIdentifier(value, name) {
   }
 }
 
+function requireOnlyKeys(value, allowed, name) {
+  const unexpected = Object.keys(value).filter((key) => !allowed.includes(key));
+  if (unexpected.length > 0) {
+    throw new ValidationServiceError(`${name} contains unsupported fields`, {
+      fields: unexpected,
+    });
+  }
+}
+
+function requireKeys(value, required, name) {
+  const missing = required.filter((key) => !Object.hasOwn(value, key));
+  if (missing.length > 0) {
+    throw new ValidationServiceError(`${name} is missing required fields`, {
+      fields: missing,
+    });
+  }
+}
+
 export function validateTripId(tripId) {
   requireIdentifier(tripId, "tripId");
 }
@@ -58,8 +81,49 @@ export function validateExpectedVersion(expectedVersion) {
 
 export function validatePreferences(preferences) {
   requireRecord(preferences, "preferences");
+  requireOnlyKeys(
+    preferences,
+    [
+      "city",
+      "startDate",
+      "numberOfDays",
+      "totalBudget",
+      "interests",
+      "dailyStartTime",
+      "dailyEndTime",
+      "startLocation",
+      "accessibilityRequirements",
+      "crowdTolerance",
+      "crowdConstraintMandatory",
+      "weatherConstraintMandatory",
+      "fixedCommitments",
+    ],
+    "preferences"
+  );
+  requireKeys(
+    preferences,
+    [
+      "city",
+      "startDate",
+      "numberOfDays",
+      "totalBudget",
+      "interests",
+      "dailyStartTime",
+      "dailyEndTime",
+      "startLocation",
+      "accessibilityRequirements",
+      "crowdTolerance",
+      "crowdConstraintMandatory",
+      "weatherConstraintMandatory",
+      "fixedCommitments",
+    ],
+    "preferences"
+  );
   const validLocation = (location) =>
     isRecord(location) &&
+    Object.keys(location).every((key) => key === "latitude" || key === "longitude") &&
+    Object.hasOwn(location, "latitude") &&
+    Object.hasOwn(location, "longitude") &&
     Number.isFinite(location.latitude) &&
     location.latitude >= -90 &&
     location.latitude <= 90 &&
@@ -80,6 +144,9 @@ export function validatePreferences(preferences) {
     timeToMinutes(preferences.dailyStartTime) >= timeToMinutes(preferences.dailyEndTime) ||
     !validLocation(preferences.startLocation) ||
     !isRecord(preferences.accessibilityRequirements) ||
+    Object.keys(preferences.accessibilityRequirements).some(
+      (key) => !["wheelchairAccessible", "lowWalkingRequired"].includes(key)
+    ) ||
     typeof preferences.accessibilityRequirements.wheelchairAccessible !== "boolean" ||
     typeof preferences.accessibilityRequirements.lowWalkingRequired !== "boolean" ||
     !CROWD_LEVELS.has(preferences.crowdTolerance) ||
@@ -105,14 +172,51 @@ export function validatePreferences(preferences) {
     throw new ValidationServiceError("startDate must not be in the past in Asia/Kolkata");
   }
 
+  const tripDates = new Set(
+    getConsecutiveDates(preferences.startDate, preferences.numberOfDays)
+  );
+  const commitmentIds = new Set();
   for (const [index, commitment] of preferences.fixedCommitments.entries()) {
     requireRecord(commitment, `fixedCommitments[${index}]`);
+    requireOnlyKeys(
+      commitment,
+      [
+        "commitmentId",
+        "title",
+        "attractionId",
+        "date",
+        "startTime",
+        "endTime",
+        "location",
+        "estimatedCost",
+      ],
+      `fixedCommitments[${index}]`
+    );
+    requireKeys(
+      commitment,
+      [
+        "commitmentId",
+        "title",
+        "attractionId",
+        "date",
+        "startTime",
+        "endTime",
+        "location",
+        "estimatedCost",
+      ],
+      `fixedCommitments[${index}]`
+    );
     if (
       typeof commitment.commitmentId !== "string" ||
       commitment.commitmentId.trim().length === 0 ||
+      commitmentIds.has(commitment.commitmentId) ||
       typeof commitment.title !== "string" ||
       commitment.title.trim().length === 0 ||
+      (commitment.attractionId !== null &&
+        (typeof commitment.attractionId !== "string" ||
+          commitment.attractionId.trim().length === 0)) ||
       !isValidDate(commitment.date) ||
+      !tripDates.has(commitment.date) ||
       !isValidTime(commitment.startTime) ||
       !isValidTime(commitment.endTime) ||
       timeToMinutes(commitment.startTime) >= timeToMinutes(commitment.endTime) ||
@@ -122,6 +226,7 @@ export function validatePreferences(preferences) {
     ) {
       throw new ValidationServiceError(`fixedCommitments[${index}] is invalid`);
     }
+    commitmentIds.add(commitment.commitmentId);
   }
 }
 
@@ -144,6 +249,34 @@ export function validateActivityCompletion({
 
 export function validateDisruptionInput(disruption) {
   requireRecord(disruption, "disruption");
+  requireOnlyKeys(
+    disruption,
+    [
+      "type",
+      "source",
+      "affectedActivityIds",
+      "affectedAttractionIds",
+      "date",
+      "startTime",
+      "endTime",
+      "details",
+    ],
+    "disruption"
+  );
+  requireKeys(
+    disruption,
+    [
+      "type",
+      "source",
+      "affectedActivityIds",
+      "affectedAttractionIds",
+      "date",
+      "startTime",
+      "endTime",
+      "details",
+    ],
+    "disruption"
+  );
   if (
     !DISRUPTION_TYPES.has(disruption.type) ||
     !DISRUPTION_SOURCES.has(disruption.source)
@@ -158,13 +291,22 @@ export function validateDisruptionInput(disruption) {
       throw new ValidationServiceError(`${field} must be an array of non-empty strings`);
     }
   }
-  if (disruption.date != null && !isValidDate(disruption.date)) {
+  if (disruption.date !== null && !isValidDate(disruption.date)) {
     throw new ValidationServiceError("disruption.date must be null or a valid date");
   }
   for (const field of ["startTime", "endTime"]) {
-    if (disruption[field] != null && !isValidTime(disruption[field])) {
+    if (disruption[field] !== null && !isValidTime(disruption[field])) {
       throw new ValidationServiceError(`disruption.${field} must be null or HH:mm`);
     }
+  }
+  if (
+    (disruption.startTime === null) !== (disruption.endTime === null) ||
+    (disruption.date === null &&
+      (disruption.startTime !== null || disruption.endTime !== null))
+  ) {
+    throw new ValidationServiceError(
+      "disruption date and time interval must be complete or null"
+    );
   }
   if (
     disruption.startTime != null &&
@@ -176,6 +318,18 @@ export function validateDisruptionInput(disruption) {
   requireRecord(disruption.details, "disruption.details");
 
   const { details } = disruption;
+  const detailFields = {
+    weather: ["weatherCondition"],
+    crowd: ["crowdLevel"],
+    unexpected_expense: ["amount", "reason"],
+    attraction_unavailable: ["isAvailable", "reason"],
+    accessibility: [
+      "wheelchairAccessible",
+      "lowWalkingRequired",
+      "reason",
+    ],
+  }[disruption.type];
+  requireOnlyKeys(details, detailFields, "disruption.details");
   if (
     disruption.type === "weather" &&
     !WEATHER_CONDITIONS.has(details.weatherCondition)
@@ -207,10 +361,25 @@ export function validateDisruptionInput(disruption) {
   }
   if (
     disruption.type === "accessibility" &&
-    (details.wheelchairAccessible == null &&
-      details.lowWalkingRequired == null)
+    (
+      (details.wheelchairAccessible !== null &&
+        typeof details.wheelchairAccessible !== "boolean") ||
+      (details.lowWalkingRequired !== null &&
+        typeof details.lowWalkingRequired !== "boolean") ||
+      (details.wheelchairAccessible == null &&
+        details.lowWalkingRequired == null)
+    )
   ) {
-    throw new ValidationServiceError("accessibility disruptions require at least one accessibility value");
+    throw new ValidationServiceError(
+      "accessibility disruptions require boolean or null accessibility values and at least one boolean"
+    );
+  }
+  if (
+    disruption.type === "accessibility" &&
+    details.reason != null &&
+    (typeof details.reason !== "string" || details.reason.trim().length === 0)
+  ) {
+    throw new ValidationServiceError("accessibility reason must be null or a non-empty string");
   }
 
   return disruption;

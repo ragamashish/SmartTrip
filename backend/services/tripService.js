@@ -268,29 +268,15 @@ function getProposal(trip, proposalId) {
   return proposal;
 }
 
-function makeTriggerForRetry(trip, id, createdAt) {
-  const latestActive = activeDisruptions(trip)
+function makeTriggerForRetry(trip) {
+  const disruptions = trip.disruptions ?? [];
+  const latest = activeDisruptions(trip)
     .slice()
-    .sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt))[0];
-  if (latestActive) {
-    return { disruption: latestActive, persisted: true };
-  }
-  return {
-    persisted: false,
-    disruption: {
-      disruptionId: id("RETRY"),
-      type: "unexpected_expense",
-      source: "user_reported",
-      affectedActivityIds: [],
-      affectedAttractionIds: [],
-      date: null,
-      startTime: null,
-      endTime: null,
-      details: { amount: 0, reason: "Retry recovery for the current trip state" },
-      status: "active",
-      createdAt,
-    },
-  };
+    .sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt))[0] ??
+    disruptions
+      .slice()
+      .sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt))[0];
+  return latest ? { disruption: latest, persisted: true } : null;
 }
 
 function makeProposal({ trip, result, trigger, persistedTrigger, id, createdAt }) {
@@ -451,7 +437,9 @@ export function createTripService({
 
   async function createTrip(preferences) {
     validatePreferences(preferences);
-    const context = normalizeContext(await getContext(null, { type: "generate" }));
+    const context = normalizeContext(
+      await getContext(preferences, { type: "generate", preferences })
+    );
     const result = generate({ preferences, context });
     if (result?.isFeasible !== true || !result.validation?.isFeasible) {
       throw new UnprocessableServiceError(
@@ -742,8 +730,14 @@ export function createTripService({
     if (validation.isFeasible) {
       return { trip: current, recoveryRequired: false, proposal: null };
     }
-    const at = nowDate(clock);
-    const trigger = makeTriggerForRetry(current, idGenerator, at);
+    const trigger = makeTriggerForRetry(current);
+    if (!trigger) {
+      throw new ConflictServiceError(
+        "Recovery cannot be retried without a recorded disruption",
+        "INVALID_TRIP_STATE",
+        { tripId, version: current.version }
+      );
+    }
     const next = await createRecoveryProposal(
       current,
       trigger.disruption,

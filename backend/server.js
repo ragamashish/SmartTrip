@@ -1,51 +1,76 @@
-
-import express from "express";
-import cors from "cors";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import dotenv from "dotenv";
-import { connectDatabase } from "./config/database.js";
+import { createApp } from "./app.js";
+import { connectDatabase, disconnectDatabase } from "./config/database.js";
 
 dotenv.config();
 
-const app = express();
-
-const PORT = process.env.PORT || 5000;
-
-// Middleware
-app.use(
-  cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
-  })
-);
-
-app.use(express.json());
-
-connectDatabase().catch((error) => {
-  console.error("MongoDB startup connection failed", {
-    name: error?.name ?? "Error",
+export async function startServer({
+  port = process.env.PORT || 5000,
+  logger = console,
+  appFactory = createApp,
+} = {}) {
+  const app = await appFactory({ logger });
+  const server = app.listen(port, () => {
+    logger.info?.(`SmartTrip Backend running on port ${port}`);
   });
-});
 
-// Root endpoint
-app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "SmartTrip Backend is running",
-    project: "SmartTrip",
-    team: "TEAM PASS",
+  const databaseConnectionAttempt = connectDatabase().catch((error) => {
+    logger.error?.("MongoDB startup connection failed", {
+      name: error?.name ?? "Error",
+    });
   });
-});
 
-// Health check endpoint
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    status: "healthy",
-    service: "SmartTrip API",
+  let shutdownPromise = null;
+  const shutdown = () => {
+    if (shutdownPromise) {
+      return shutdownPromise;
+    }
+    shutdownPromise = new Promise((resolve, reject) => {
+      server.close(async (error) => {
+        if (error) {
+          reject(error);
+          return;
+        }
+        try {
+          await databaseConnectionAttempt;
+          await disconnectDatabase();
+          resolve();
+        } catch (disconnectError) {
+          reject(disconnectError);
+        }
+      });
+      server.closeIdleConnections?.();
+    });
+    return shutdownPromise;
+  };
+
+  const onSignal = () => {
+    shutdown().catch((error) => {
+      logger.error?.("Graceful shutdown failed", {
+        name: error?.name ?? "Error",
+      });
+      process.exitCode = 1;
+    });
+  };
+  process.once("SIGINT", onSignal);
+  process.once("SIGTERM", onSignal);
+  server.once("close", () => {
+    process.removeListener("SIGINT", onSignal);
+    process.removeListener("SIGTERM", onSignal);
   });
-});
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`SmartTrip Backend running on port ${PORT}`);
-  console.log(`Server URL: http://localhost:${PORT}`);
-});
+  return { app, server, shutdown };
+}
+
+if (
+  process.argv[1] &&
+  pathToFileURL(process.argv[1]).href === import.meta.url
+) {
+  startServer().catch((error) => {
+    console.error("SmartTrip API startup failed", {
+      name: error?.name ?? "Error",
+    });
+    process.exitCode = 1;
+  });
+}

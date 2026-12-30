@@ -365,6 +365,46 @@ test("retry recovery creates a proposal without a version increment", async () =
   assert.equal(retried.proposal.status, "pending");
 });
 
+test("retry returns no proposal when revalidation finds no recovery need", async () => {
+  const { service, repository } = makeService();
+  const trip = await createTrip(service);
+  const result = await service.retryRecovery({
+    tripId: trip.tripId,
+    expectedVersion: 1,
+  });
+  assert.equal(result.recoveryRequired, false);
+  assert.equal(result.proposal, null);
+  assert.equal(result.trip.version, 1);
+  assert.equal((await repository.findByTripId(trip.tripId)).recoveryProposals.length, 0);
+});
+
+test("retry revalidates without inventing a disruption when the trip has no disruption history", async () => {
+  let recoverCalled = false;
+  const { service, repository } = makeService({
+    validate: () => makeValidation(false, [{
+      code: "BUDGET_EXCEEDED",
+      constraintType: "hard",
+      message: "Labeled retry test conflict",
+      activityIds: [],
+      dayNumbers: [],
+    }]),
+    recover: () => {
+      recoverCalled = true;
+      return makeRecoveryResult(null, false);
+    },
+  });
+  const trip = await createTrip(service);
+  await assert.rejects(
+    service.retryRecovery({ tripId: trip.tripId, expectedVersion: 1 }),
+    (error) => error.code === "INVALID_TRIP_STATE"
+  );
+  const persisted = await repository.findByTripId(trip.tripId);
+  assert.equal(persisted.version, 1);
+  assert.deepEqual(persisted.disruptions, []);
+  assert.deepEqual(persisted.recoveryProposals, []);
+  assert.equal(recoverCalled, false);
+});
+
 test("sequential disruptions retain prior conditions and supersede the prior proposal", async () => {
   const { service } = makeService();
   const trip = await createTrip(service);
