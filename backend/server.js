@@ -2,6 +2,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import { connectDatabase } from "./config/database.js";
 
 dotenv.config();
 
@@ -17,6 +18,12 @@ app.use(
 );
 
 app.use(express.json());
+
+connectDatabase().catch((error) => {
+  console.error("MongoDB startup connection failed", {
+    name: error?.name ?? "Error",
+  });
+});
 
 // Root endpoint
 app.get("/", (req, res) => {
