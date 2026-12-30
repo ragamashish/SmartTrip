@@ -1,0 +1,232 @@
+{
+  "success": true,
+  "message": "Mock attractions",
+  "data": {
+    "attractions": [
+      {
+        "attractionId": "HYD001",
+        "name": "Charminar",
+        "city": "Hyderabad",
+        "description": "Illustrative mock attraction",
+        "categories": [
+          "heritage"
+        ],
+        "location": {
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        "estimatedCost": 50,
+        "durationMinutes": 60,
+        "openingHours": {
+          "monday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "tuesday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "wednesday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "thursday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "friday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "saturday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "sunday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ]
+        },
+        "environment": "outdoor",
+        "accessibility": {
+          "wheelchairAccessible": null,
+          "lowWalkingRequired": null
+        },
+        "weatherSuitability": [
+          "clear",
+          "cloudy"
+        ],
+        "popularityScore": 80,
+        "baseCrowdLevel": "medium",
+        "isAvailable": true,
+        "dataSource": "illustrative",
+        "lastVerifiedAt": null
+      },
+      {
+        "attractionId": "HYD002",
+        "name": "Salar Jung Museum",
+        "city": "Hyderabad",
+        "description": "Illustrative mock attraction",
+        "categories": [
+          "museum"
+        ],
+        "location": {
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        "estimatedCost": 100,
+        "durationMinutes": 60,
+        "openingHours": {
+          "monday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "tuesday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "wednesday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "thursday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "friday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "saturday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "sunday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ]
+        },
+        "environment": "indoor",
+        "accessibility": {
+          "wheelchairAccessible": null,
+          "lowWalkingRequired": null
+        },
+        "weatherSuitability": [
+          "clear",
+          "cloudy",
+          "rain",
+          "heavy_rain"
+        ],
+        "popularityScore": 80,
+        "baseCrowdLevel": "medium",
+        "isAvailable": true,
+        "dataSource": "illustrative",
+        "lastVerifiedAt": null
+      },
+      {
+        "attractionId": "HYD003",
+        "name": "State Museum",
+        "city": "Hyderabad",
+        "description": "Illustrative mock attraction",
+        "categories": [
+          "museum"
+        ],
+        "location": {
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        "estimatedCost": 80,
+        "durationMinutes": 60,
+        "openingHours": {
+          "monday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "tuesday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "wednesday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "thursday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "friday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "saturday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ],
+          "sunday": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ]
+        },
+        "environment": "indoor",
+        "accessibility": {
+          "wheelchairAccessible": null,
+          "lowWalkingRequired": null
+        },
+        "weatherSuitability": [
+          "clear",
+          "cloudy",
+          "rain",
+          "heavy_rain"
+        ],
+        "popularityScore": 80,
+        "baseCrowdLevel": "medium",
+        "isAvailable": true,
+        "dataSource": "illustrative",
+        "lastVerifiedAt": null
+      }
+    ],
+    "count": 3
+  }
+}

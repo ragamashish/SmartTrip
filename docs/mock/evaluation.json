@@ -1,0 +1,59 @@
+{
+  "success": true,
+  "message": "Mock evaluation layout only; not measured",
+  "data": {
+    "results": [
+      {
+        "evaluationId": "EVAL-popularity_baseline",
+        "scenarioId": "SCN001",
+        "algorithm": "popularity_baseline",
+        "metrics": {
+          "constraintSatisfactionRate": null,
+          "hardViolationCount": null,
+          "preservationRate": null,
+          "recoverySuccessRate": null,
+          "replanningTimeMs": null,
+          "activityCoverageRate": null,
+          "recoveryAttempts": 0,
+          "successfulRecoveries": 0
+        },
+        "recoveryLevelCounts": {
+          "local": 0,
+          "same_day": 0,
+          "cross_day": 0,
+          "none": 0
+        },
+        "eventResults": [],
+        "createdAt": null
+      },
+      {
+        "evaluationId": "EVAL-proposed",
+        "scenarioId": "SCN001",
+        "algorithm": "proposed",
+        "metrics": {
+          "constraintSatisfactionRate": null,
+          "hardViolationCount": null,
+          "preservationRate": null,
+          "recoverySuccessRate": null,
+          "replanningTimeMs": null,
+          "activityCoverageRate": null,
+          "recoveryAttempts": 0,
+          "successfulRecoveries": 0
+        },
+        "recoveryLevelCounts": {
+          "local": 0,
+          "same_day": 0,
+          "cross_day": 0,
+          "none": 0
+        },
+        "eventResults": [],
+        "createdAt": null
+      }
+    ],
+    "scenarioCount": 1,
+    "algorithms": [
+      "popularity_baseline",
+      "proposed"
+    ]
+  }
+}

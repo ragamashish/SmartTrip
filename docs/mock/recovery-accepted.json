@@ -1,0 +1,344 @@
+{
+  "success": true,
+  "message": "Mock recovery accepted",
+  "data": {
+    "trip": {
+      "tripId": "TRIP001",
+      "version": 3,
+      "status": "feasible",
+      "preferences": {
+        "city": "Hyderabad",
+        "startDate": "2027-01-10",
+        "numberOfDays": 2,
+        "totalBudget": 1000,
+        "interests": [
+          "heritage",
+          "museum"
+        ],
+        "dailyStartTime": "09:00",
+        "dailyEndTime": "18:00",
+        "startLocation": {
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        "accessibilityRequirements": {
+          "wheelchairAccessible": false,
+          "lowWalkingRequired": false
+        },
+        "crowdTolerance": "medium",
+        "crowdConstraintMandatory": false,
+        "weatherConstraintMandatory": true,
+        "fixedCommitments": []
+      },
+      "itinerary": [
+        {
+          "dayNumber": 1,
+          "date": "2027-01-10",
+          "activities": [
+            {
+              "activityId": "ACT003",
+              "type": "attraction",
+              "attractionId": "HYD003",
+              "commitmentId": null,
+              "name": "State Museum",
+              "location": {
+                "latitude": 17.385,
+                "longitude": 78.4867
+              },
+              "startTime": "10:00",
+              "endTime": "11:00",
+              "durationMinutes": 60,
+              "estimatedCost": 80,
+              "actualCost": null,
+              "travelFromPrevious": {
+                "durationMinutes": 20,
+                "distanceKm": 3,
+                "estimatedCost": 50,
+                "source": "estimated"
+              },
+              "status": "upcoming",
+              "isFixed": false,
+              "crowdLevel": "medium",
+              "crowdSource": "simulated",
+              "weatherCondition": "heavy_rain",
+              "weatherSource": "simulated",
+              "completedAt": null
+            }
+          ],
+          "estimatedActivityCost": 80,
+          "estimatedTravelCost": 50,
+          "totalEstimatedCost": 130,
+          "totalTravelMinutes": 20,
+          "totalActivityMinutes": 60
+        },
+        {
+          "dayNumber": 2,
+          "date": "2027-01-11",
+          "activities": [
+            {
+              "activityId": "ACT002",
+              "type": "attraction",
+              "attractionId": "HYD002",
+              "commitmentId": null,
+              "name": "Salar Jung Museum",
+              "location": {
+                "latitude": 17.385,
+                "longitude": 78.4867
+              },
+              "startTime": "10:00",
+              "endTime": "11:00",
+              "durationMinutes": 60,
+              "estimatedCost": 100,
+              "actualCost": null,
+              "travelFromPrevious": {
+                "durationMinutes": 20,
+                "distanceKm": 3,
+                "estimatedCost": 50,
+                "source": "estimated"
+              },
+              "status": "upcoming",
+              "isFixed": false,
+              "crowdLevel": "medium",
+              "crowdSource": "simulated",
+              "weatherCondition": "clear",
+              "weatherSource": "simulated",
+              "completedAt": null
+            }
+          ],
+          "estimatedActivityCost": 100,
+          "estimatedTravelCost": 50,
+          "totalEstimatedCost": 150,
+          "totalTravelMinutes": 20,
+          "totalActivityMinutes": 60
+        }
+      ],
+      "budget": {
+        "totalBudget": 1000,
+        "actualSpent": 0,
+        "remainingBudget": 1000,
+        "estimatedRemainingCost": 280,
+        "projectedTotalCost": 280,
+        "budgetBuffer": 720
+      },
+      "progress": {
+        "currentDayNumber": 1,
+        "currentDate": "2027-01-10",
+        "currentTime": "09:00",
+        "currentLocation": {
+          "latitude": 17.385,
+          "longitude": 78.4867
+        }
+      },
+      "disruptions": [
+        {
+          "disruptionId": "DIS001",
+          "type": "weather",
+          "source": "simulated",
+          "affectedActivityIds": [],
+          "affectedAttractionIds": [],
+          "date": "2027-01-10",
+          "startTime": "09:00",
+          "endTime": "18:00",
+          "details": {
+            "weatherCondition": "heavy_rain"
+          },
+          "status": "active",
+          "createdAt": "2027-01-10T03:30:00Z"
+        }
+      ],
+      "recoveryProposals": [
+        {
+          "proposalId": "REC001",
+          "tripId": "TRIP001",
+          "baseVersion": 2,
+          "disruptionId": "DIS001",
+          "recoveryLevel": "local",
+          "status": "accepted",
+          "isFeasible": true,
+          "proposedItinerary": [
+            {
+              "dayNumber": 1,
+              "date": "2027-01-10",
+              "activities": [
+                {
+                  "activityId": "ACT003",
+                  "type": "attraction",
+                  "attractionId": "HYD003",
+                  "commitmentId": null,
+                  "name": "State Museum",
+                  "location": {
+                    "latitude": 17.385,
+                    "longitude": 78.4867
+                  },
+                  "startTime": "10:00",
+                  "endTime": "11:00",
+                  "durationMinutes": 60,
+                  "estimatedCost": 80,
+                  "actualCost": null,
+                  "travelFromPrevious": {
+                    "durationMinutes": 20,
+                    "distanceKm": 3,
+                    "estimatedCost": 50,
+                    "source": "estimated"
+                  },
+                  "status": "upcoming",
+                  "isFixed": false,
+                  "crowdLevel": "medium",
+                  "crowdSource": "simulated",
+                  "weatherCondition": "heavy_rain",
+                  "weatherSource": "simulated",
+                  "completedAt": null
+                }
+              ],
+              "estimatedActivityCost": 80,
+              "estimatedTravelCost": 50,
+              "totalEstimatedCost": 130,
+              "totalTravelMinutes": 20,
+              "totalActivityMinutes": 60
+            },
+            {
+              "dayNumber": 2,
+              "date": "2027-01-11",
+              "activities": [
+                {
+                  "activityId": "ACT002",
+                  "type": "attraction",
+                  "attractionId": "HYD002",
+                  "commitmentId": null,
+                  "name": "Salar Jung Museum",
+                  "location": {
+                    "latitude": 17.385,
+                    "longitude": 78.4867
+                  },
+                  "startTime": "10:00",
+                  "endTime": "11:00",
+                  "durationMinutes": 60,
+                  "estimatedCost": 100,
+                  "actualCost": null,
+                  "travelFromPrevious": {
+                    "durationMinutes": 20,
+                    "distanceKm": 3,
+                    "estimatedCost": 50,
+                    "source": "estimated"
+                  },
+                  "status": "upcoming",
+                  "isFixed": false,
+                  "crowdLevel": "medium",
+                  "crowdSource": "simulated",
+                  "weatherCondition": "clear",
+                  "weatherSource": "simulated",
+                  "completedAt": null
+                }
+              ],
+              "estimatedActivityCost": 100,
+              "estimatedTravelCost": 50,
+              "totalEstimatedCost": 150,
+              "totalTravelMinutes": 20,
+              "totalActivityMinutes": 60
+            }
+          ],
+          "proposedBudget": {
+            "totalBudget": 1000,
+            "actualSpent": 0,
+            "remainingBudget": 1000,
+            "estimatedRemainingCost": 280,
+            "projectedTotalCost": 280,
+            "budgetBuffer": 720
+          },
+          "validation": {
+            "isFeasible": true,
+            "applicableHardConstraints": 20,
+            "satisfiedHardConstraints": 20,
+            "hardViolationCount": 0,
+            "constraintSatisfactionRate": 100,
+            "violations": [],
+            "warnings": []
+          },
+          "changes": [
+            {
+              "changeType": "replaced",
+              "oldActivityId": "ACT001",
+              "newActivityId": "ACT003",
+              "oldDayNumber": 1,
+              "newDayNumber": 1,
+              "oldStartTime": "10:00",
+              "newStartTime": "10:00",
+              "reason": "Heavy rain affects outdoor visit"
+            }
+          ],
+          "preservationRate": 100,
+          "replanningTimeMs": 25,
+          "attemptedLevels": [
+            "local"
+          ],
+          "searchLimitReached": false,
+          "explanation": "Replace outdoor visit with indoor visit",
+          "createdAt": "2027-01-10T03:30:00Z",
+          "decidedAt": "2027-01-10T03:30:00Z"
+        }
+      ],
+      "history": [
+        {
+          "eventId": "EVT001",
+          "eventType": "trip_generated",
+          "previousVersion": null,
+          "newVersion": 1,
+          "referenceId": "TRIP001",
+          "details": {},
+          "createdAt": "2027-01-10T03:30:00Z"
+        },
+        {
+          "eventId": "EVT002",
+          "eventType": "disruption_applied",
+          "previousVersion": 1,
+          "newVersion": 2,
+          "referenceId": "DIS001",
+          "details": {},
+          "createdAt": "2027-01-10T03:30:00Z"
+        },
+        {
+          "eventId": "EVT003",
+          "eventType": "recovery_proposed",
+          "previousVersion": 2,
+          "newVersion": 2,
+          "referenceId": "REC001",
+          "details": {},
+          "createdAt": "2027-01-10T03:30:00Z"
+        },
+        {
+          "eventId": "EVT004",
+          "eventType": "recovery_accepted",
+          "previousVersion": 2,
+          "newVersion": 3,
+          "referenceId": "REC001",
+          "details": {
+            "changes": [
+              {
+                "changeType": "replaced",
+                "oldActivityId": "ACT001",
+                "newActivityId": "ACT003",
+                "oldDayNumber": 1,
+                "newDayNumber": 1,
+                "oldStartTime": "10:00",
+                "newStartTime": "10:00",
+                "reason": "Heavy rain affects outdoor visit"
+              }
+            ]
+          },
+          "createdAt": "2027-01-10T03:30:00Z"
+        }
+      ],
+      "validation": {
+        "isFeasible": true,
+        "applicableHardConstraints": 20,
+        "satisfiedHardConstraints": 20,
+        "hardViolationCount": 0,
+        "constraintSatisfactionRate": 100,
+        "violations": [],
+        "warnings": []
+      },
+      "createdAt": "2027-01-10T03:30:00Z",
+      "updatedAt": "2027-01-10T03:30:00Z"
+    }
+  }
+}
